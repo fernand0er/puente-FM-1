@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puente N25 → FM-1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#b9b4a8;--deck:#d8d3c6;--fg:#1d1b18;--shell:#2b2926;--paper:#f3ead2;--red:#c8392b;--hi:#e9a23b}
+@media(prefers-color-scheme:dark){:root{--bg:#12110f;--deck:#262420;--fg:#eee6d2;--shell:#0b0a09}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 "Courier Prime",ui-monospace,monospace}
+main{max-width:560px;margin:12px auto;padding:16px;background:var(--deck);border-radius:14px;box-shadow:0 8px 24px #0005}
+h1{font-size:15px;margin:0 0 12px}
+.cas{background:var(--shell);border-radius:12px;padding:12px 12px 16px;border:2px solid #555}
+.label{background:var(--paper);color:#1d1b18;border-radius:6px;padding:8px;border-top:14px solid var(--red)}
+#now{text-align:center;font-weight:700;font-size:clamp(20px,6.5vw,34px);min-height:2.8em;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}
+.win{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#4a2f1f,#2a1a11);border-radius:40px;padding:8px;margin:4px 8% 0}
+.reel{width:64px;height:64px;border-radius:50%;border:13px solid #eee;background:repeating-conic-gradient(#eee 0 18deg,#111 0 60deg)}
+.play .reel{animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.play .reel{animation:none}}
+#count{color:#f3ead2;font-weight:700;background:#000;padding:2px 8px;border-radius:3px}
+#bar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:22px;margin:14px 0}
+#bar i{background:var(--shell);border-radius:2px}
+#bar i.on{background:var(--hi)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block}
+select,button{width:100%;min-height:48px;font:inherit;font-weight:700;border-radius:6px}
+select{background:var(--paper);color:#1d1b18;border:1px solid #0004}
+button{margin-top:4px;background:var(--red);color:#fff;border:0;border-bottom:5px solid #7d1f16;cursor:pointer}
+button:active{transform:translateY(3px);border-bottom-width:2px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#msg{min-height:3em}
+
+body{display:grid;min-height:100vh;align-content:center;padding:12px}
+main{width:100%;max-width:420px;margin:auto;padding:20px;border-radius:24px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cas{border:0;border-radius:16px}
+#bar{height:8px;margin:18px 6px}
+#bar i{border-radius:8px;opacity:.35}
+#bar i.on{opacity:1}
+#panic{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto;font-size:18px}
+summary{list-style:none;text-align:center;font-size:24px;cursor:pointer;padding:8px}
+summary::-webkit-details-marker{display:none}
+.g{grid-template-columns:1fr 1fr;font-size:11px}
+select{min-height:44px;font-size:13px}
+#msg{min-height:0;text-align:center;font-size:12px;margin:10px 0 0}
+
+:root,:root{color-scheme:dark;--bg:#000;--deck:#000;--fg:#e8e6df;--shell:#333;--paper:#111;--hi:#6fe3b4;--red:#ff4d5e}
+main{box-shadow:none}
+svg{display:block;width:100%}
+.reel{transform-box:fill-box;transform-origin:center}
+.play .reel{animation:spin 3s linear infinite}
+.tape{stroke:var(--hi);stroke-dasharray:14 6}
+.play .tape{animation:run 1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-20}}
+@media(prefers-reduced-motion:reduce){.play .tape,.play .reel{animation:none}}
+#now{font-weight:400;margin-top:16px}
+#count{display:block;width:max-content;margin:auto;background:none;color:#777;font-weight:400}
+select,label,summary{color:var(--fg)}
+button{background:none;color:var(--red);border:2px solid var(--red)}
+</style>
+</head>
+<body>
+<main>
+<h1>Puente N25 → FM-1</h1>
+<div id="cas"><svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><g class="reel"><circle cx="80" cy="62" r="50"/><path d="M53.2 32.3A40 40 0 0 1 106.8 32.3L89.5 45.5A19 19 0 0 0 70.5 45.5Z"/><path d="M119.1 53.7A40 40 0 0 1 92.4 100.0L89.5 78.5A19 19 0 0 0 99.0 62.0Z"/><path d="M67.6 100.0A40 40 0 0 1 40.9 53.7L61.0 62.0A19 19 0 0 0 70.5 78.5Z"/><circle cx="80" cy="62" r="9"/><circle cx="80" cy="62" r="3"/></g><g class="reel"><circle cx="240" cy="62" r="50"/><path d="M213.2 32.3A40 40 0 0 1 266.8 32.3L249.5 45.5A19 19 0 0 0 230.5 45.5Z"/><path d="M279.1 53.7A40 40 0 0 1 252.4 100.0L249.5 78.5A19 19 0 0 0 259.0 62.0Z"/><path d="M227.6 100.0A40 40 0 0 1 200.9 53.7L221.0 62.0A19 19 0 0 0 230.5 78.5Z"/><circle cx="240" cy="62" r="9"/><circle cx="240" cy="62" r="3"/></g><path class="tape" d="M30 62C30 120 60 144 110 144H210C260 144 290 120 290 62"/></svg>
+<div id="now">–</div><div id="count">000</div></div>
+<div id="bar" aria-hidden="true"></div>
+<details id="cfg"><summary aria-label="Ajustes">⚙</summary>
+<div class="g">
+<label>Teclado<select id="in"></select></label>
+<label>FM-1<select id="out"></select></label>
+<label>Pista<select id="ch">
+<option value="3">Actual</option><option value="0">Pista 1</option><option value="1">Pista 2</option><option value="2">Pista 3</option></select></label>
+<label>Acorde<select id="chord">
+<option value="off">No</option><option value="0,2,4">Tríada</option><option value="0,2,4,6">Séptima</option><option value="0,2,6,8">Novena</option><option value="M">Mayor fijo</option><option value="m">Menor fijo</option><option value="s">Sus4 fijo</option><option value="p">Power fijo</option></select></label>
+<label>Tono<select id="key"></select></label>
+<label>Escala<select id="scale"><option value="0,2,4,5,7,9,11">Mayor</option><option value="0,2,3,5,7,8,10">Menor</option></select></label>
+</div>
+</details>
+<p id="msg">Pidiendo permiso MIDI…</p>
+<button id="panic" aria-label="Cortar todas las notas">■</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const N=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const fixed={M:[0,4,7],m:[0,3,7],s:[0,5,7],p:[0,7,12]};
+N.forEach((n,i)=>$('key').add(new Option(n,i)));
+const bar=$('bar');for(let i=0;i<12;i++)bar.appendChild(document.createElement('i'));
+new MutationObserver(()=>{const on=$('now').textContent.split('  ');[...bar.children].forEach((c,i)=>c.classList.toggle('on',on.includes(N[i])));}).observe($('now'),{childList:true});
+let secs=0;
+setInterval(()=>{if($('cas').classList.contains('play'))$('count').textContent=String(++secs%1000).padStart(3,'0');},1000);
+new MutationObserver(()=>$('cas').classList.toggle('play',$('now').textContent!=='–')).observe($('now'),{childList:true});
+new MutationObserver(()=>{const ok=$('msg').textContent.startsWith('Listo');$('msg').hidden=ok;if(!ok&&midi)$('cfg').open=true;}).observe($('msg'),{childList:true});
+let midi,input,output;
+const held=new Map(), count=new Map();
+
+function notes(n){
+  const t=$('chord').value;
+  if(t==='off')return [n];
+  if(fixed[t])return fixed[t].map(i=>n+i);
+  const sc=$('scale').value.split(',').map(Number), key=+$('key').value;
+  let r=n;
+  while(!sc.includes((r-key+120)%12))r--;
+  const deg=sc.indexOf((r-key+120)%12);
+  return t.split(',').map(Number).map(s=>{
+    const d=deg+s;
+    return r+sc[d%7]+12*Math.floor(d/7)-sc[deg];
+  });
+}
+function send(data){ try{ if(output)output.send(data); }catch(e){} }
+function release(id){
+  const h=held.get(id); if(!h)return;
+  held.delete(id);
+  h.list.forEach(k=>{
+    const c=count.get(k)-1;
+    if(c>0)count.set(k,c);
+    else{count.delete(k);send([0x80|(k>>7),k&127,0]);}
+  });
+}
+function onMidi(e){
+  const [st,a,b]=e.data;
+  if(st>=0xF0)return;
+  const type=st&0xF0, id=(st&15)+':'+a, ch=+$('ch').value;
+  if(type===0x90&&b>0){
+    release(id);
+    const list=notes(a).filter(n=>n>=0&&n<128).map(n=>ch*128+n);
+    held.set(id,{list});
+    list.forEach(k=>{
+      if(count.has(k))send([0x80|ch,k&127,0]);
+      count.set(k,(count.get(k)||0)+1);
+      send([0x90|ch,k&127,b]);
+    });
+    $('now').textContent=list.map(k=>N[(k&127)%12]).join('  ');
+  }else if(type===0x80||type===0x90){
+    release(id);
+    if(!held.size)$('now').textContent='–';
+  }else{
+    send(e.data.length===2?[type|ch,a]:[type|ch,a,b]);
+  }
+}
+function panic(){
+  [...held.keys()].forEach(release);
+  for(let c=0;c<4;c++){send([0xB0|c,64,0]);send([0xB0|c,1,0]);send([0xE0|c,0,64]);send([0xB0|c,123,0]);}
+  $('now').textContent='–';
+}
+const CFG=['ch','chord','key','scale'], saved={};
+try{Object.assign(saved,JSON.parse(localStorage.getItem('puente')));}catch(e){}
+function save(){
+  CFG.forEach(i=>saved[i]=$(i).value);
+  ['in','out'].forEach(i=>{if($(i).value)saved[i]=$(i).selectedOptions[0].text;});
+  try{localStorage.setItem('puente',JSON.stringify(saved));}catch(e){}
+}
+function wake(){navigator.wakeLock?.request('screen').catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+function connect(){
+  panic();
+  if(input)input.onmidimessage=null;
+  input=midi.inputs.get($('in').value);
+  output=midi.outputs.get($('out').value);
+  if(input){input.onmidimessage=onMidi;input.open().catch(()=>$('msg').textContent='No pude abrir el teclado. Cierra otras apps MIDI y recarga.');}
+  wake();
+  $('msg').textContent=input&&output?'Listo: toca el teclado. Deja esta pestaña abierta.':'Conecta los dos aparatos por USB y elígelos arriba.';
+  if(output)output.open().catch(()=>$('msg').textContent='No pude abrir el FM-1. Cierra el editor de SLOOP u otros programas MIDI y recarga.');
+}
+function fill(sel,ports,re){
+  const old=sel.value;
+  sel.length=0;
+  sel.add(new Option('Elige…',''));
+  let guess='';
+  ports.forEach(p=>{
+    if(p.state!=='connected')return;
+    sel.add(new Option(p.name,p.id));
+    if(p.name===saved[sel.id]||(!guess&&re.test(p.name)))guess=p.id;
+  });
+  sel.value=[...sel.options].some(o=>o.value===old&&old)?old:guess;
+}
+function refresh(){
+  fill($('in'),midi.inputs,/n-?25|donner/i);
+  fill($('out'),midi.outputs,/fm-?1|felucca|sloop/i);
+  connect();
+}
+['in','out'].forEach(i=>$(i).onchange=()=>{save();connect();});
+CFG.forEach(i=>{if(saved[i]!==undefined)$(i).value=saved[i];$(i).onchange=()=>{save();panic();};});
+$('panic').onclick=panic;
+addEventListener('pagehide',panic);
+if(!navigator.requestMIDIAccess)$('msg').textContent='Este navegador no tiene MIDI. Usa Chrome o Edge en computadora o Android (en iPhone no funciona).';
+else navigator.requestMIDIAccess().then(m=>{
+  midi=m;
+  let timer;
+  m.onstatechange=e=>{
+    if(e.port.state==='disconnected'||![input,output].includes(e.port)){clearTimeout(timer);timer=setTimeout(refresh,300);}
+  };
+  refresh();
+},()=>$('msg').textContent='Permiso MIDI denegado. Permítelo en el candado de la barra de direcciones y recarga.');
+</script>
+</body>
+</html>
